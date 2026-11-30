@@ -1,0 +1,45 @@
+
+let
+    Source = #table(
+        type table [
+            OrderID = Int64.Type,
+            CustomerName = text,
+            City = text,
+            Product = text,
+            Category = text,
+            Quantity = Int64.Type,
+            UnitPrice = number,
+            OrderDate = date
+        ],
+        {
+            {1001, "Rahul", "Chennai", "Laptop", "Electronics", 2, 55000, #date(2025,1,5)},
+            {1002, "Arun", "Bangalore", "Mouse", "Accessories", 5, 500, #date(2025,1,8)},
+            {1003, "Priya", "Hyderabad", "Mobile", "Electronics", 1, 25000, #date(2025,1,12)},
+            {1004, "Kumar", "Chennai", "Keyboard", "Accessories", 3, 1200, #date(2025,2,2)},
+            {1005, "Divya", "Mumbai", "Laptop", "Electronics", 1, 60000, #date(2025,2,10)},
+            {1006, "Ajay", "Delhi", "Monitor", "Electronics", 2, 12000, #date(2025,2,15)},
+            {1007, "Sneha", "Pune", "Mouse", "Accessories", 4, 450, #date(2025,3,3)},
+            {1008, "Vijay", "Chennai", "Mobile", "Electronics", 2, 22000, #date(2025,3,12)},
+            {1009, "Meena", "Bangalore", "Keyboard", "Accessories", 2, 1500, #date(2025,3,18)},
+            {1010, "Ravi", "Hyderabad", "Laptop", "Electronics", 1, 58000, #date(2025,4,5)},
+            {1011, "Anu", "Mumbai", "Monitor", "Electronics", 3, 11000, #date(2025,4,10)},
+            {1012, "Suresh", "Delhi", "Mouse", "Accessories", 6, 400, #date(2025,4,15)},
+            {1013, "Karthik", "Pune", "Mobile", "Electronics", 1, 27000, #date(2025,5,2)},
+            {1014, "Lakshmi", "Chennai", "Laptop", "Electronics", 2, 52000, #date(2025,5,8)},
+            {1015, "Manoj", "Bangalore", "Monitor", "Electronics", 1, 13000, #date(2025,5,15)},
+            {1016, "Deepa", "Hyderabad", "Keyboard", "Accessories", 4, 1000, #date(2025,6,1)},
+            {1017, "Gokul", "Mumbai", "Mobile", "Electronics", 2, 24000, #date(2025,6,10)},
+            {1018, "Pooja", "Delhi", "Laptop", "Electronics", 1, 62000, #date(2025,6,15)},
+            {1019, "Hari", "Pune", "Mouse", "Accessories", 3, 550, #date(2025,6,20)},
+            {1020, "Nisha", "Chennai", "Monitor", "Electronics", 2, 11500, #date(2025,6,25)}
+        }
+    ),
+
+    AddSales = Table.AddColumn(
+        Source,
+        "TotalSales",
+        each [Quantity] * [UnitPrice],
+        type number
+    )
+in
+    AddSales
